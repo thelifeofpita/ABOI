@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Ad</title>
+<link rel="preload" href="fonts/FakeReceipt-Regular.otf" as="font" type="font/otf" crossorigin>
+<style>
+:root{color-scheme:light;--mute:#8a8a8a;--rule:#e8e8e8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+@font-face{font-family:"Fake Receipt";src:url("fonts/FakeReceipt-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+body{margin:0;background:#fff;color:#000;font:15px/1.45 "Fake Receipt",ui-monospace,Menlo,monospace;overflow-x:clip;font-synthesis:none}
+button,select,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #000;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.pill{background:#fff;border:1px solid #000;border-radius:999px;height:34px;padding:0 13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.pill:hover,.pill.act{background:#000;color:#fff}
+.lnk{border:0;background:none;color:var(--mute);cursor:pointer;height:32px;padding:0 6px;}
+.lnk{transition:color .2s}
+.lnk:hover,.lnk[aria-expanded=true]{color:#000}
+.chev{display:inline-flex;align-items:center;gap:7px}
+.chev::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.chev[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+@media (max-width:420px){body{font-size:12px}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{width:100%;height:100vh;height:100dvh;margin:0;padding:0 20px;display:flex;flex-direction:column;align-items:center}
+.wrap>.top{max-width:640px}
+.scroller{flex:1;min-height:0;width:calc(100% + 40px);margin:0 -20px;padding:12px 20px 60px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 calc(100% - 40px),transparent 100%)}
+.scroller::-webkit-scrollbar{display:none}
+.top{position:relative;z-index:10;width:100%;min-height:calc(50vh - var(--half,85px));padding-bottom:6px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+@media (max-width:420px){.top{--half:75px}}
+.name{font-weight:400;letter-spacing:.02em;margin:0 0 22px;color:#000}
+.lucky{--s:170px;position:relative;display:grid;place-items:center;width:var(--s);height:var(--s);margin:0;color:#fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline-offset:-30px}
+.lucky svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lucky path{fill:#000;transition:fill .3s}
+.lucky span{position:relative;font-weight:400;letter-spacing:.04em;pointer-events:none}
+.lucky[aria-disabled=true]{pointer-events:none}
+.lucky[aria-disabled=true] path{fill:#cfcfcf}
+@media (max-width:420px){.lucky{--s:150px}}
+.under{display:flex;gap:4px;align-items:center;justify-content:center;margin:0;color:var(--mute);flex-wrap:wrap}
+.under .dot{opacity:.5}
+#count{padding:0 6px}
+@media (max-width:420px){.under{gap:0;flex-wrap:nowrap;white-space:nowrap}.under .lnk,#count{padding:0 4px;}}
+.wrap>*{animation:inUp .6s cubic-bezier(.2,.8,.2,1) backwards}
+.wrap>.lucky{animation-delay:.08s}.wrap>.hist,.wrap>.hint{animation-delay:.16s}
+@keyframes inUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#count{font-variant-numeric:tabular-nums}
+</style>
+<main class="wrap">
+  <div class="top">
+  <div class="under">
+    <span id="count" hidden>Loading…</span>
+    <button class="lnk ico" id="advBtn" type="button" aria-expanded="false" aria-controls="adv" aria-label="Advanced search" title="Advanced search"><svg viewBox="0 -971 874 1200" aria-hidden="true"><g><circle cx="152" cy="-709" r="53"/><circle cx="246" cy="-709" r="53"/><circle cx="340" cy="-709" r="53"/><circle cx="434" cy="-709" r="53"/><circle cx="528" cy="-709" r="53"/><circle cx="622" cy="-709" r="53"/><circle cx="716" cy="-709" r="53"/><circle cx="199" cy="-617" r="53"/><circle cx="669" cy="-617" r="53"/><circle cx="262" cy="-527" r="53"/><circle cx="606" cy="-527" r="53"/><circle cx="322" cy="-430" r="53"/><circle cx="546" cy="-430" r="53"/><circle cx="378" cy="-339" r="53"/><circle cx="490" cy="-339" r="53"/><circle cx="434" cy="-245" r="53"/><circle cx="434" cy="-153" r="53"/><circle cx="434" cy="-60" r="53"/></g><g class="lf"><circle cx="274" cy="-617" r="53"/><circle cx="354" cy="-617" r="53"/><circle cx="434" cy="-617" r="53"/><circle cx="514" cy="-617" r="53"/><circle cx="594" cy="-617" r="53"/><circle cx="340" cy="-527" r="53"/><circle cx="434" cy="-527" r="53"/><circle cx="528" cy="-527" r="53"/><circle cx="387" cy="-430" r="53"/><circle cx="481" cy="-430" r="53"/><circle cx="434" cy="-339" r="53"/></g></svg></button>
+    <button class="lnk ico" id="openSaved" type="button" aria-pressed="false" aria-controls="hist" aria-label="Saved" title="Saved"><svg viewBox="0 -971 874 1200" aria-hidden="true"><g><circle cx="140" cy="-708" r="53"/><circle cx="239" cy="-708" r="53"/><circle cx="338" cy="-708" r="53"/><circle cx="436" cy="-708" r="53"/><circle cx="535" cy="-708" r="53"/><circle cx="634" cy="-708" r="53"/><circle cx="140" cy="-616" r="53"/><circle cx="338" cy="-616" r="53"/><circle cx="436" cy="-616" r="53"/><circle cx="535" cy="-616" r="53"/><circle cx="732" cy="-616" r="53"/><circle cx="140" cy="-527" r="53"/><circle cx="338" cy="-527" r="53"/><circle cx="436" cy="-527" r="53"/><circle cx="535" cy="-527" r="53"/><circle cx="732" cy="-527" r="53"/><circle cx="140" cy="-429" r="53"/><circle cx="732" cy="-429" r="53"/><circle cx="140" cy="-339" r="53"/><circle cx="732" cy="-339" r="53"/><circle cx="140" cy="-245" r="53"/><circle cx="338" cy="-245" r="53"/><circle cx="436" cy="-245" r="53"/><circle cx="535" cy="-245" r="53"/><circle cx="732" cy="-245" r="53"/><circle cx="140" cy="-153" r="53"/><circle cx="338" cy="-153" r="53"/><circle cx="535" cy="-153" r="53"/><circle cx="732" cy="-153" r="53"/><circle cx="140" cy="-60" r="53"/><circle cx="239" cy="-60" r="53"/><circle cx="338" cy="-60" r="53"/><circle cx="436" cy="-60" r="53"/><circle cx="535" cy="-60" r="53"/><circle cx="634" cy="-60" r="53"/><circle cx="732" cy="-60" r="53"/><circle cx="683" cy="-662" r="53"/></g><g class="lf"><circle cx="436" cy="-153" r="53"/></g></svg><span id="savedN" hidden>0</span></button>
+  </div>
+
+<style>
+.adv{width:100%;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .42s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+.adv.on{grid-template-rows:1fr;opacity:1}
+.adv-in{min-height:0;overflow:hidden;display:grid;gap:16px;justify-items:center;padding:0;transition:padding .42s cubic-bezier(.2,.8,.2,1)}
+.adv.on .adv-in{padding:14px 0 6px}
+.adv.settled .adv-in{overflow:visible}
+.adv.noanim,.adv.noanim .adv-in{transition:none}
+.adv:not(.on) .adv-in{visibility:hidden;transition:padding .42s cubic-bezier(.2,.8,.2,1),visibility 0s .42s}
+.adv-in>*{transform:translateY(8px);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+.adv.on .adv-in>*{transform:none;opacity:1}
+.adv.on .adv-in>*:nth-child(2){transition-delay:.06s}
+.pills{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center}
+.dd{position:relative}
+.trig{background:linear-gradient(#000,#000) 2px calc(100% - 5px)/0 1px no-repeat;border:0;padding:0 2px;height:30px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:#000;transition:background-size .35s cubic-bezier(.2,.8,.2,1),color .2s}
+.trig:hover{color:#555}
+.trig.act{background-size:calc(100% - 16px) 1px}
+.plainbtn::after{display:none}
+.trig::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.trig[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+.menu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;background:#fff;border:1px solid #000;border-radius:0;padding:5px;min-width:210px;display:block;overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s}
+.menu.on{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition-delay:0s}
+.mi{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;text-align:left;height:36px;padding:0 9px;border-radius:0;cursor:pointer;white-space:nowrap}
+.mi{transition:background .15s}
+.mi:hover{background:#f3f3f3}
+.mi::before{transition:background-color .15s,box-shadow .15s}
+.mi::before{content:"";width:13px;height:13px;border:1px solid #000;border-radius:3px;flex:none}
+.mi[aria-checked=true]::before{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/10px no-repeat}
+.radio .mi::before{border-radius:50%}
+.radio .mi[aria-checked=true]::before{background:#000;box-shadow:inset 0 0 0 2.5px #fff}
+.plain .mi::before{display:none}
+.mfoot{border-top:1px solid var(--rule);margin-top:5px;padding-top:4px;display:flex;justify-content:space-between}
+.yrs{width:min(420px,100%);display:grid;gap:4px}
+.yhead{display:flex;justify-content:space-between;align-items:center;color:var(--mute)}
+.yin{display:flex;align-items:center;gap:6px}
+.yin input{transition:box-shadow .15s}
+.yin input:focus{outline:none;box-shadow:0 0 0 2px #000}
+.yin input{color:#000;width:58px;height:28px;border:1px solid #000;border-radius:0;text-align:center;padding:0;-moz-appearance:textfield;background:#fff}
+.yin input::-webkit-inner-spin-button,.yin input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.rng{position:relative;height:28px}
+.rng .tr{position:absolute;left:8px;right:8px;top:13px;height:1px;background:#cfcfcf}
+.rng .fill{position:absolute;top:12px;height:3px;background:#000}
+.rng input{position:absolute;inset:0;width:100%;height:28px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.rng input::-webkit-slider-runnable-track{background:none;height:28px}
+.rng input::-moz-range-track{background:none}
+.rng input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:16px;height:16px;margin-top:6px;border-radius:50%;background:#fff;border:1.5px solid #000;cursor:grab;transition:transform .15s,background .15s}
+.rng input::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.rng input:active::-webkit-slider-thumb{background:#000;cursor:grabbing;transform:scale(1.2)}
+.rng input::-moz-range-thumb{pointer-events:auto;width:14px;height:14px;border-radius:50%;background:#fff;border:1.5px solid #000;cursor:grab}
+</style>
+  <section class="adv" id="adv" aria-label="Advanced search"><div class="adv-in">
+    <nav class="pills" id="bar" aria-label="Filters">
+      <div class="dd"><button class="trig" type="button" data-m="mCat" aria-expanded="false" id="tCat">Category</button><div class="menu" id="mCat"></div></div>
+      <div class="dd"><button class="trig" type="button" data-m="mLvl" aria-expanded="false" id="tLvl">Pro &amp; student</button><div class="menu radio" id="mLvl"></div></div>
+      <div class="dd"><button class="trig" type="button" data-m="mTier" aria-expanded="false" id="tTier">Award</button><div class="menu" id="mTier"></div></div>
+      <div class="dd"><button class="trig" type="button" data-m="mReg" aria-expanded="false" id="tReg">Region</button><div class="menu radio" id="mReg"></div></div>
+      <button class="trig plainbtn" type="button" id="clearHist" title="Clear the history list">Clear</button>
+      <button class="trig plainbtn" type="button" id="resetAll" title="Reset all filters">Reset</button>
+    </nav>
+    <div class="yrs">
+      <div class="yhead"><span>Years</span>
+        <span class="yin"><input type="number" id="nLo" aria-label="Start year" inputmode="numeric"><span>–</span><input type="number" id="nHi" aria-label="End year" inputmode="numeric"></span></div>
+      <div class="rng"><div class="tr"></div><div class="fill" id="yFill"></div>
+        <input type="range" id="rLo" aria-label="Start year slider"><input type="range" id="rHi" aria-label="End year slider"></div>
+    </div>
+  </div></section>
+  </div>
+  <a class="lucky" id="lucky" href="#" target="_blank" rel="noopener" aria-disabled="true" aria-label="RAAD: open a random award-winning campaign"><svg viewBox="-120 -120 240 240" aria-hidden="true"><path id="blob"/></svg><span>RAAD</span></a>
+
+<style>
+.hist{list-style:none;margin:0 auto;padding:0;width:100%;max-width:600px;text-align:center}
+.hist li{position:relative;padding:7px 0}
+.hist a{display:inline;color:#9a9a9a;line-height:1.25;max-width:100%;transition:color .2s}
+.hist a:hover{color:#000;text-decoration:underline;text-underline-offset:3px}
+.hist li:first-child a{color:#000}
+.hist .m{display:none}
+.hist li:not(:first-child) .m{display:none}
+.hist .w{display:inline;line-height:1.25}
+.hist .w::before{content:"";display:inline-block;width:1.55em}
+.hist .sv{display:inline-block;vertical-align:-.229em;border:0;background:none;color:#b5b5b5;cursor:pointer;padding:0;margin:0 0 0 .676em;opacity:0;line-height:0;font:inherit}
+.hist .sv svg{width:.874em;height:1.2em;fill:currentColor;display:block}
+
+.hist .sv .lf{opacity:0}
+.hist .sv.on .lf{opacity:1}
+.hist .sv:hover{color:#000}
+
+.hist .sv.pop{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.2)}100%{transform:scale(1)}}
+.hist li:hover .sv,.hist .sv:focus-visible,.hist .sv.on{opacity:1}
+.hist .sv.on{color:#000}
+@media(hover:none){.hist .sv{opacity:1}}
+.saving .hist .sv.on{opacity:0;color:var(--mute)}
+.saving .hist li:hover .sv.on,.saving .hist .sv.on:focus-visible{opacity:1}
+@media(hover:none){.saving .hist .sv.on{opacity:.6}}
+.hist li.rise{animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hint{transition:opacity .3s;margin:18px auto 0;color:var(--mute);text-align:center;max-width:30em}
+</style>
+  <div class="scroller" id="scroller">
+  <ol class="hist" id="hist" reversed aria-label="History"></ol>
+  <span id="syncNote" hidden></span>
+  <p class="hint" id="hint" hidden></p>
+  </div>
+</main>
+
+<style>
+@keyframes fadeSwap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hist.swap{animation:fadeSwap .45s cubic-bezier(.2,.8,.2,1)}
+.ico{display:inline-flex;align-items:baseline;gap:.676em;height:auto;line-height:inherit;padding-top:0;padding-bottom:0}
+.under{align-items:baseline;gap:0 1.2em!important}
+.under .lnk{height:auto;line-height:inherit;padding-top:7px;padding-bottom:7px}
+.ico svg{width:.874em;height:1.2em;vertical-align:-.229em;fill:currentColor;display:inline-block;transform:translateY(.229em)}
+.ico .lf{opacity:0}
+.ico[aria-pressed=true],.ico[aria-expanded=true]{color:#000}
+.ico[aria-pressed=true] .lf,.ico[aria-expanded=true] .lf{opacity:1}
+</style>
+
+
+<script>
+{
+const CATS=[["film","Film"],["print","Print"],["ooh","Out of home"],["activation","Activation / experience"],["digital","Digital / social"],["audio","Audio / radio"],["design","Design / packaging"],["integrated","Integrated"]];
+const CAT=Object.fromEntries(CATS);
+const TIERS=[["gp","Grand Prix / Grand / Black"],["gold","Gold / Yellow / White"],["silver","Silver / Graphite"],["bronze","Bronze / Wood"]];
+const LVLS=[["all","Pro & student"],["pro","Pro only"],["student","Student only"]];
+const REG=[["","Any region"],["EU","Europe"],["NA","North America"],["LA","Latin America"],["AP","Asia-Pacific"],["MEA","Middle East & Africa"]];
+const REGN=Object.fromEntries(REG);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//.test(u||"")?u:"#";
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let ALL=[],BY={},SRCS=[],YMIN=2003,YMAX=2026,next=null;
+const DEF={cats:[],level:"all",from:null,to:null,tiers:[],srcs:[],region:""};
+let F=Object.assign(JSON.parse(JSON.stringify(DEF)),ls.get("rs.filters",{}));
+F.srcs=[];delete F.shows;delete F.skip;
+let HIST=ls.get("rs.hist",[]);
+
+/* ---------- saved: synced to the account, else this browser ---------- */
+const S={favs:new Map(),folders:new Map(),mode:"local",db:null,uid:null};
+const favPath=()=>"data/users/"+S.uid, folPath=()=>"data/users/"+S.uid+"/lists/folders";
+function localLoad(){S.favs=new Map(Object.entries(ls.get("rs.favs",{})));S.folders=new Map(Object.entries(ls.get("rs.folders",{})))}
+function localSave(){ls.set("rs.favs",Object.fromEntries(S.favs));ls.set("rs.folders",Object.fromEntries(S.folders))}
+const flash=m=>$("syncNote").textContent=m;
+function after(){renderSaved();markSaved()}
+async function putFav(id,v){S.favs.set(id,v);after();if(S.mode==="db"){try{await S.db.doc(favPath()+"/"+id).set(v)}catch(e){flash("Couldn't save. Check your connection.")}}else localSave()}
+async function rmFav(id){S.favs.delete(id);after();if(S.mode==="db"){try{await S.db.doc(favPath()+"/"+id).delete()}catch(e){flash("Couldn't remove.")}}else localSave()}
+async function putFolder(id,v){S.folders.set(id,v);after();if(S.mode==="db"){try{await S.db.doc(folPath()+"/"+id).set(v)}catch(e){flash("Couldn't save the folder.")}}else localSave()}
+async function rmFolder(id){S.folders.delete(id);after();if(S.mode==="db"){try{await S.db.doc(folPath()+"/"+id).delete()}catch(e){}}else localSave()}
+function useLocal(m){S.mode="local";localLoad();flash(m);after()}
+async function connect(){
+  let settled=false;
+  const timer=setTimeout(()=>{if(settled)return;settled=true;if(S.mode==="db")flash("Showing your saved list. Changes sync when you're back online.");else useLocal("Saved in this browser only. Sync isn't available right now.")},10000);
+  const giveUp=m=>{if(settled)return;settled=true;clearTimeout(timer);useLocal(m)};
+  try{
+    const db=await window.claude?.use?.("db"),user=await window.claude?.use?.("user");
+    if(!db||!user)return giveUp("Saved in this browser only. Sign in to sync across devices.");
+    const uid=await user.id();if(!uid)return giveUp("Saved in this browser only.");
+    if(settled)return;
+    S.db=db;S.uid=uid;S.mode="db";
+    const live={favs:false,folders:false};
+    const sub=(path,key)=>db.collection(path).onSnapshot(snap=>{const m=new Map();snap.docs.forEach(d=>m.set(d.id,d.data()));S[key]=m;
+      if(!snap.metadata?.fromCache)live[key]=true;
+      if(live.favs&&live.folders&&!settled){settled=true;clearTimeout(timer);flash("Synced to your account. Private to you.")}
+      after()},()=>flash("Couldn't reach your saved list. Try reloading."));
+    sub(favPath(),"favs");sub(folPath(),"folders");
+  }catch(e){giveUp("Saved in this browser only.")}
+}
+
+/* ---------- advanced search toggle ---------- */
+const ADV=$("adv");
+function setAdv(on,instant){ADV.classList.toggle("noanim",!!instant);ADV.classList.remove("settled");ADV.classList.toggle("on",on);ADV.inert=!on;$("advBtn").setAttribute("aria-expanded",on);
+  if(!on)closeMenu();clearTimeout(setAdv.t);if(on)setAdv.t=setTimeout(()=>ADV.classList.add("settled"),instant?0:440);if(instant)requestAnimationFrame(()=>ADV.classList.remove("noanim"))}
+$("advBtn").addEventListener("click",()=>{const on=!ADV.classList.contains("on");setAdv(on);ls.set("rs.adv",on)});
+document.addEventListener("click",e=>{if(!ADV.classList.contains("on"))return;const t=e.target.closest("a,button");
+  if(!t||t.closest("#adv")||t.id==="advBtn"||t.id==="openSaved")return;setAdv(false);ls.set("rs.adv",false)},true);
+queueMicrotask(()=>setAdv(!!ls.get("rs.adv",false),true));
+
+/* ---------- dropdowns ---------- */
+let openM=null;
+function closeMenu(){if(!openM)return;$(openM).classList.remove("on");document.querySelector(`[data-m="${openM}"]`).setAttribute("aria-expanded","false");openM=null}
+function openMenu(id){closeMenu();const m=$(id),t=document.querySelector(`[data-m="${id}"]`);m.classList.add("on");t.setAttribute("aria-expanded","true");openM=id;
+  m.style.left="0";m.style.maxHeight=Math.max(180,innerHeight-t.getBoundingClientRect().bottom-20)+"px";
+  const r=m.getBoundingClientRect();let dx=0;if(r.right>innerWidth-12)dx=innerWidth-12-r.right;if(r.left+dx<12)dx=12-r.left;m.style.left=dx+"px"}
+$("bar").addEventListener("click",e=>{const t=e.target.closest(".trig[data-m]");if(t)openM===t.dataset.m?closeMenu():openMenu(t.dataset.m)});
+document.addEventListener("click",e=>{if(openM&&e.target.isConnected&&!e.target.closest(".dd"))closeMenu()});
+const item=(k,n,on)=>`<button class="mi" type="button" data-k="${esc(k)}" aria-checked="${on}">${esc(n)}</button>`;
+const foot=key=>`<div class="mfoot"><button class="lnk" type="button" data-clear="${key}">Clear</button><button class="lnk" type="button" data-close>Done</button></div>`;
+function renderMenus(){
+  $("mCat").innerHTML=CATS.map(([k,n])=>item(k,n,F.cats.includes(k))).join("");
+  $("mTier").innerHTML=TIERS.map(([k,n])=>item(k,n,F.tiers.includes(k))).join("");
+  $("mLvl").innerHTML=LVLS.map(([k,n])=>item(k,n,F.level===k)).join("");
+  $("mReg").innerHTML=REG.map(([k,n])=>item(k,n,F.region===k)).join("");
+  const lbl=(a,map,none)=>!a.length?none:a.length===1?map[a[0]]:map[a[0]]+" +"+(a.length-1);
+  const set=(id,txt,on)=>{$(id).classList.toggle("act",on);$(id).title=on?txt:""};
+  set("tCat",lbl(F.cats,CAT,"Category"),F.cats.length>0);
+  set("tTier",lbl(F.tiers,Object.fromEntries(TIERS),"Award"),F.tiers.length>0);
+  set("tLvl",Object.fromEntries(LVLS)[F.level],F.level!=="all");
+  set("tReg",F.region?REGN[F.region]:"Region",!!F.region);
+  drawYears();refresh();
+}
+function multi(menu,key){$(menu).addEventListener("click",e=>{
+  if(e.target.closest("[data-close]"))return closeMenu();
+  if(e.target.closest("[data-clear]")){F[key]=[];return renderMenus()}
+  const b=e.target.closest(".mi");if(!b)return;const a=F[key],i=a.indexOf(b.dataset.k);i<0?a.push(b.dataset.k):a.splice(i,1);renderMenus()})}
+multi("mCat","cats");multi("mTier","tiers");
+
+$("mLvl").addEventListener("click",e=>{const b=e.target.closest(".mi");if(!b)return;F.level=b.dataset.k;renderMenus();closeMenu()});
+$("mReg").addEventListener("click",e=>{const b=e.target.closest(".mi");if(!b)return;F.region=b.dataset.k;renderMenus();closeMenu()});
+$("clearHist").addEventListener("click",()=>{HIST=[];ls.set("rs.hist",HIST);renderHist(false);closeMenu()});
+$("resetAll").addEventListener("click",()=>{F=JSON.parse(JSON.stringify(DEF));renderMenus();closeMenu()});
+
+/* ---------- years ---------- */
+function drawYears(){
+  const lo=F.from??YMIN,hi=F.to??YMAX;
+  for(const r of[$("rLo"),$("rHi")]){r.min=YMIN;r.max=YMAX;r.step=1}
+  $("rLo").value=lo;$("rHi").value=hi;
+  for(const n of[$("nLo"),$("nHi")]){n.min=YMIN;n.max=YMAX}
+  if(document.activeElement!==$("nLo"))$("nLo").value=lo;
+  if(document.activeElement!==$("nHi"))$("nHi").value=hi;
+  const span=YMAX-YMIN||1,a=(lo-YMIN)/span,b=(hi-YMIN)/span;
+  $("yFill").style.left=`calc(8px + ${a} * (100% - 16px))`;$("yFill").style.width=`calc(${b-a} * (100% - 16px))`;
+}
+function setYears(lo,hi){lo=Math.max(YMIN,Math.min(YMAX,lo));hi=Math.max(YMIN,Math.min(YMAX,hi));if(lo>hi)[lo,hi]=[hi,lo];F.from=lo<=YMIN?null:lo;F.to=hi>=YMAX?null:hi;renderMenus()}
+$("rLo").addEventListener("input",e=>setYears(Math.min(+e.target.value,+$("rHi").value),+$("rHi").value));
+$("rHi").addEventListener("input",e=>setYears(+$("rLo").value,Math.max(+e.target.value,+$("rLo").value)));
+for(const id of["nLo","nHi"]){
+  $(id).addEventListener("change",()=>{const lo=parseInt($("nLo").value,10),hi=parseInt($("nHi").value,10);setYears(isNaN(lo)?YMIN:lo,isNaN(hi)?YMAX:hi);$("nLo").value=F.from??YMIN;$("nHi").value=F.to??YMAX});
+  $(id).addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+}
+
+/* ---------- the lucky button: a real link to a pre-picked campaign ---------- */
+function matches(r){const lo=F.from??-1,hi=F.to??9999;
+  return r.year>=lo&&r.year<=hi&&(F.level==="all"||r.level===F.level)&&(!F.cats.length||r.cats.some(c=>F.cats.includes(c)))&&(!F.tiers.length||F.tiers.includes(r.tier))&&!F.srcs.includes(r.archiveName)&&(!F.region||r.region===F.region)}
+function pool(){return ALL.filter(matches)}
+function pick(){const p=pool();next=p.length?p[Math.floor(Math.random()*p.length)]:null;
+  const b=$("lucky");if(next){b.href=safe(next.link);b.setAttribute("aria-disabled","false")}else{b.removeAttribute("href");b.setAttribute("aria-disabled","true")}}
+let shownN=0;function tweenCount(n){cancelAnimationFrame(tweenCount.raf);if(!n){$("count").textContent="Nothing matches";shownN=0;return}
+  const from=shownN,t0=performance.now(),d=matchMedia("(prefers-reduced-motion:reduce)").matches?0:420;
+  const step=t=>{const k=d?Math.min(1,(t-t0)/d):1,e=1-Math.pow(1-k,3),v=Math.round(from+(n-from)*e);$("count").textContent=v.toLocaleString("en-US")+" campaigns";shownN=v;if(k<1)tweenCount.raf=requestAnimationFrame(step)};tweenCount.raf=requestAnimationFrame(step)}
+function refresh(){if(!ALL.length)return;tweenCount(pool().length);ls.set("rs.filters",F);pick();if(SAVING)renderHist(false)}
+$("lucky").addEventListener("click",e=>{
+  if(!next){e.preventDefault();return}
+  const r=next;closeSaved();
+  HIST=[r.id,...HIST.filter(x=>x!==r.id)].slice(0,300);ls.set("rs.hist",HIST);
+  BLOB.kick();
+  setTimeout(()=>{renderHist(true);pick()},0);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();closeSaved()}});
+
+/* ---------- the blob: dense, alive, leaning toward the cursor ---------- */
+const BLOB=(()=>{
+  const path=$("blob"),el=$("lucky"),N=72,R0=82,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  // each harmonic is a standing wave whose cos/sin parts breathe at different, unrelated rates,
+  // so the outline morphs instead of rotating. [harmonic, calm amp, energized amp, calm speed, energized speed]
+  const H=[[2,.045,.095,.31,1.3],[3,.030,.068,.43,1.7],[4,.018,.048,.57,2.1],[5,.009,.032,.71,2.6],[6,0,.022,.9,3.2],[7,0,.014,1.1,3.8]]
+    .map(h=>({h:h[0],a0:h[1],a1:h[2],w0:h[3],w1:h[4],p:Math.random()*6.28,q:Math.random()*6.28,k:.6+Math.random()*.8}));
+  const A=[...Array(N)].map((_,i)=>i/N*Math.PI*2),CA=H.map(o=>A.map(a=>Math.cos(o.h*a))),SA=H.map(o=>A.map(a=>Math.sin(o.h*a)));
+  let sc=1,scV=0,hv=0,hT=0,last=performance.now(),burst=0,sx=1,sxV=0;
+  const enter=()=>{hT=1};const leave=()=>{hT=0};
+  el.addEventListener("pointerenter",enter);el.addEventListener("pointerleave",leave);
+  el.addEventListener("focus",enter);el.addEventListener("blur",leave);
+  function draw(){
+    const amp=H.map(o=>o.a0+(o.a1-o.a0)*hv),cs=H.map(o=>Math.sin(o.p)),sn=H.map(o=>Math.sin(o.q*o.k+o.p*.37));
+    const pts=A.map((a,i)=>{let r=1;for(let k=0;k<H.length;k++)r+=amp[k]*(CA[k][i]*cs[k]+SA[k][i]*sn[k]);r*=R0*sc;return[Math.cos(a)*r*sx,Math.sin(a)*r/sx]});
+    let d="";for(let i=0;i<N;i++){const p0=pts[(i-1+N)%N],p1=pts[i],p2=pts[(i+1)%N],p3=pts[(i+2)%N];
+      if(!i)d+=`M${p1[0].toFixed(2)},${p1[1].toFixed(2)}`;
+      d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(2)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(2)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(2)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(2)} ${p2[0].toFixed(2)},${p2[1].toFixed(2)}`}
+    path.setAttribute("d",d+"Z")}
+  function frame(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    burst=Math.max(0,burst-dt*1.4);
+    hv+=(Math.max(hT,burst)-hv)*Math.min(1,dt*(hT?4:2.5));
+    for(const o of H){const w=o.w0+(o.w1-o.w0)*hv;o.p+=w*dt;o.q+=w*1.13*dt}
+    // energized: a faint tremor keeps the springs excited
+    scV+=(1-sc)*.08;scV*=.82;sc+=scV;sxV+=(1-sx)*.07;sxV*=.8;sx+=sxV;
+    draw();if(!still)requestAnimationFrame(frame)}
+  draw();requestAnimationFrame(frame);
+  return{kick(){}};
+})();
+
+/* ---------- only the list scrolls ---------- */
+addEventListener("wheel",e=>{if(e.target.closest(".scroller,.menu"))return;$("scroller").scrollBy({top:e.deltaY,left:0})},{passive:true});
+
+/* ---------- history under the button ---------- */
+function renderHist(isNew){
+  const before={};if(isNew)[...$("hist").children].slice(0,40).forEach(li=>before[li.dataset.id]=li.getBoundingClientRect().top);
+  let items,hint="";
+  if(SAVING){const all=[...S.favs.values()].sort((a,b)=>(b.at||0)-(a.at||0)).map(f=>BY[f.cid]).filter(Boolean);items=all.filter(matches);const hid=all.length-items.length;
+    hint=hid?`${hid} more hidden by your filters.`:"";}
+  else items=HIST.map(id=>BY[id]).filter(Boolean);
+  $("hint").textContent=hint;$("hint").hidden=!hint;
+  $("hist").innerHTML=items.map(r=>`<li data-id="${esc(r.id)}"><span class="w"><a href="${esc(safe(r.link))}" target="_blank" rel="noopener" title="${esc([r.brand,r.year,r.show+' · '+r.award].join(' · '))}">${esc(r.title)}</a><button type="button" class="sv${S.favs.has(r.id)?" on":""}" aria-pressed="${S.favs.has(r.id)}" aria-label="${svLabel(S.favs.has(r.id))} ${esc(r.title)}" title="${svLabel(S.favs.has(r.id))}">${FLOPPY}</button></span><span class="m">${esc([r.brand,r.agency,r.year].filter(Boolean).join(" · "))}</span></li>`).join("");
+  if(isNew&&$("hist").firstElementChild){$("hist").firstElementChild.classList.add("rise");$("scroller").scrollTo({top:0,behavior:"smooth"})}
+  if(isNew&&!matchMedia("(prefers-reduced-motion:reduce)").matches)[...$("hist").children].slice(1,40).forEach(li=>{const t=before[li.dataset.id];if(t==null)return;const dy=t-li.getBoundingClientRect().top;if(!dy)return;
+    li.animate([{transform:`translateY(${dy}px)`},{transform:"none"}],{duration:450,easing:"cubic-bezier(.2,.8,.2,1)"})});
+}
+const FLOPPY=`<svg viewBox="0 -971 874 1200" aria-hidden="true"><g><circle cx="140" cy="-708" r="53"/><circle cx="239" cy="-708" r="53"/><circle cx="338" cy="-708" r="53"/><circle cx="436" cy="-708" r="53"/><circle cx="535" cy="-708" r="53"/><circle cx="634" cy="-708" r="53"/><circle cx="140" cy="-616" r="53"/><circle cx="338" cy="-616" r="53"/><circle cx="436" cy="-616" r="53"/><circle cx="535" cy="-616" r="53"/><circle cx="732" cy="-616" r="53"/><circle cx="140" cy="-527" r="53"/><circle cx="338" cy="-527" r="53"/><circle cx="436" cy="-527" r="53"/><circle cx="535" cy="-527" r="53"/><circle cx="732" cy="-527" r="53"/><circle cx="140" cy="-429" r="53"/><circle cx="732" cy="-429" r="53"/><circle cx="140" cy="-339" r="53"/><circle cx="732" cy="-339" r="53"/><circle cx="140" cy="-245" r="53"/><circle cx="338" cy="-245" r="53"/><circle cx="436" cy="-245" r="53"/><circle cx="535" cy="-245" r="53"/><circle cx="732" cy="-245" r="53"/><circle cx="140" cy="-153" r="53"/><circle cx="338" cy="-153" r="53"/><circle cx="535" cy="-153" r="53"/><circle cx="732" cy="-153" r="53"/><circle cx="140" cy="-60" r="53"/><circle cx="239" cy="-60" r="53"/><circle cx="338" cy="-60" r="53"/><circle cx="436" cy="-60" r="53"/><circle cx="535" cy="-60" r="53"/><circle cx="634" cy="-60" r="53"/><circle cx="732" cy="-60" r="53"/><circle cx="683" cy="-662" r="53"/></g><g class="lf"><circle cx="436" cy="-153" r="53"/></g></svg>`;
+function svLabel(on){return on?(SAVING?"Remove from saved":"Saved"):"Save"}
+function markSaved(){document.querySelectorAll("#hist li").forEach(li=>{const on=S.favs.has(li.dataset.id),b=li.querySelector(".sv"),t=li.querySelector("a").textContent;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",svLabel(on)+" "+t);b.title=svLabel(on)})}
+$("hist").addEventListener("click",e=>{const b=e.target.closest(".sv");if(!b)return;const id=b.closest("li").dataset.id;S.favs.has(id)?rmFav(id):putFav(id,{cid:id,folder:"",note:"",at:Date.now()})});
+
+/* ---------- saved drawer ---------- */
+let SAVING=false;
+function setSaving(on){closeMenu();SAVING=on;document.body.classList.toggle("saving",on);$("openSaved").setAttribute("aria-pressed",on);
+  const h=$("hist");renderHist(false);h.classList.remove("swap");void h.offsetWidth;h.classList.add("swap")}
+function closeSaved(){if(SAVING)setSaving(false)}
+$("openSaved").addEventListener("click",()=>setSaving(!SAVING));
+function renderSaved(){$("savedN").textContent=S.favs.size;if(SAVING&&!$("hist").children.length)renderHist(false)}
+
+/* ---------- boot ---------- */
+fetch("campaigns.json").then(r=>r.json()).then(j=>{
+  ALL=j.v===2?j.rows.map(a=>({id:a[0],year:a[1],title:a[2],brand:a[3],agency:a[4],region:a[5],show:j.show[a[6]],award:a[7],tier:j.tier[a[8]],
+    cats:[...a[9]].map(i=>j.cat[+i]),level:a[10]?"student":"pro",link:/^\d\|/.test(a[11])?j.pfx[+a[11][0]]+a[11].slice(2):a[11],archiveName:j.src[a[12]]})):(j.campaigns||[]);
+  BY=Object.fromEntries(ALL.map(r=>[r.id,r]));
+  const ys=ALL.map(r=>r.year);YMIN=Math.min(...ys);YMAX=Math.max(...ys);
+  SRCS=[...new Set(ALL.map(r=>r.archiveName))].sort();
+  F.srcs=F.srcs.filter(s=>SRCS.includes(s));
+  renderMenus();renderHist(false);
+}).catch(()=>{$("count").textContent="Couldn't load. Reload to try again."});
+connect();
+}
+</script>
+</body>
+</html>

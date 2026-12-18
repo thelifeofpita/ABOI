@@ -426,14 +426,14 @@ connect();
 </script>
 <style>
 /* ---- phones held sideways (short, wide screens): three columns ----
-   left: the filter and saved icons (the filters open under them); centre: the blob, in the
+   left: the filter and saved icons, at mid-height (the filters open under them); centre: the blob, in the
    middle of the screen; right: the history, full height and scrolling on its own. */
 @media (orientation:landscape) and (max-height:540px){
   html,body{overflow:hidden}
   .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:100vh;grid-template-rows:100dvh;column-gap:24px;
     height:100vh;height:100dvh;overflow:hidden;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
   .wrap>.top{grid-column:1;grid-row:1;min-height:0!important;height:100%;max-width:none;justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;
-    padding:14px 0 max(24px,env(safe-area-inset-bottom));scrollbar-width:none}
+    padding:calc(50vh - 16px) 0 max(24px,env(safe-area-inset-bottom));padding-top:calc(50dvh - 16px);scrollbar-width:none}  /* icons at the middle of the height; filters open below them */
   .wrap>.top::-webkit-scrollbar{display:none}
   .wrap>.lucky{grid-column:2;grid-row:1;align-self:center;justify-self:center;--s:130px}
   .wrap>.scroller{grid-column:3;grid-row:1;height:100%;width:auto;margin:0;padding:14px 0 max(40px,env(safe-area-inset-bottom))}

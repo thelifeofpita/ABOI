@@ -425,16 +425,18 @@ connect();
 }
 </script>
 <style>
-/* ---- phones held sideways (short, wide screens): two columns ----
-   left: icons, filters and the blob; right: the history, full height and scrollable on its own. */
+/* ---- phones held sideways (short, wide screens): three columns ----
+   left: the filter and saved icons (the filters open under them); centre: the blob, in the
+   middle of the screen; right: the history, full height and scrolling on its own. */
 @media (orientation:landscape) and (max-height:540px){
   html,body{overflow:hidden}
-  .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:28px;align-items:start;
-    height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-  .wrap>.top{grid-column:1;grid-row:1;min-height:var(--need,0px)!important;height:auto;max-width:none;padding-top:10px;justify-content:flex-end}
-  .wrap>.lucky{grid-column:1;grid-row:2;justify-self:center;--s:120px;margin-bottom:14px}
-  .wrap>.scroller{grid-column:2;grid-row:1 / 4;position:sticky;top:0;align-self:stretch;height:100vh;height:100dvh;width:auto;margin:0;
-    padding:14px 4px max(40px,env(safe-area-inset-bottom))}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:100vh;grid-template-rows:100dvh;column-gap:24px;
+    height:100vh;height:100dvh;overflow:hidden;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  .wrap>.top{grid-column:1;grid-row:1;min-height:0!important;height:100%;max-width:none;justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;
+    padding:14px 0 max(24px,env(safe-area-inset-bottom));scrollbar-width:none}
+  .wrap>.top::-webkit-scrollbar{display:none}
+  .wrap>.lucky{grid-column:2;grid-row:1;align-self:center;justify-self:center;--s:130px}
+  .wrap>.scroller{grid-column:3;grid-row:1;height:100%;width:auto;margin:0;padding:14px 0 max(40px,env(safe-area-inset-bottom))}
   .hist{max-width:none}
 }
 </style>

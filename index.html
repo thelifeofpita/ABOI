@@ -291,10 +291,20 @@ for(const id of["nLo","nHi"]){
 }
 
 /* ---------- the lucky button: a real link to a pre-picked campaign ---------- */
+/* Category filter = "only these kinds": a campaign shows if it won in a chosen category and in nothing
+   outside the choice. Print and out of home count as one family (posters are both).
+   Campaigns whose category isn't known count for every category it could be (all of them if
+   nothing is known, e.g. a photography award could be print, out of home or digital),
+   but they're picked less often (about 1 in 5) than ones that surely match. */
+const FAM={print:"static",ooh:"static"},fam=c=>FAM[c]||c;
+function catOk(r){if(!F.cats.length)return true;if(!r.cats.length)return !r.maybe?.length||r.maybe.some(c=>F.cats.includes(c));
+  const fs=new Set(F.cats.map(fam));return r.cats.some(c=>F.cats.includes(c))&&r.cats.every(c=>fs.has(fam(c)))}
 function matches(r){const lo=F.from??-1,hi=F.to??9999;
-  return r.year>=lo&&r.year<=hi&&(F.level==="all"||r.level===F.level)&&(!F.cats.length||r.cats.some(c=>F.cats.includes(c)))&&(!F.tiers.length||F.tiers.includes(r.tier))&&!F.srcs.includes(r.archiveName)&&(!F.region||r.region===F.region)}
+  return r.year>=lo&&r.year<=hi&&(F.level==="all"||r.level===F.level)&&catOk(r)&&(!F.tiers.length||F.tiers.includes(r.tier))&&!F.srcs.includes(r.archiveName)&&(!F.region||r.region===F.region)}
 function pool(){return ALL.filter(matches)}
-function pick(){const p=pool();next=p.length?p[Math.floor(Math.random()*p.length)]:null;
+function pick(){let p=pool();
+  if(F.cats.length){const sure=p.filter(r=>r.cats.length),maybe=p.filter(r=>!r.cats.length);if(sure.length&&maybe.length)p=Math.random()<.2?maybe:sure}
+  next=p.length?p[Math.floor(Math.random()*p.length)]:null;
   const b=$("lucky");if(next){b.href=safe(next.link);b.setAttribute("aria-disabled","false")}else{b.removeAttribute("href");b.setAttribute("aria-disabled","true")}}
 let shownN=0;function tweenCount(n){cancelAnimationFrame(tweenCount.raf);if(!n){$("count").textContent="Nothing matches";shownN=0;return}
   const from=shownN,t0=performance.now(),d=matchMedia("(prefers-reduced-motion:reduce)").matches?0:420;
@@ -372,7 +382,7 @@ function renderSaved(){$("savedN").textContent=S.favs.size;if(SAVING&&!$("hist")
 /* ---------- boot ---------- */
 fetch("campaigns.json").then(r=>r.json()).then(j=>{
   ALL=j.v===2?j.rows.map(a=>({id:a[0],year:a[1],title:a[2],brand:a[3],agency:a[4],region:a[5],show:j.show[a[6]],award:a[7],tier:j.tier[a[8]],
-    cats:[...a[9]].map(i=>j.cat[+i]),level:a[10]?"student":"pro",link:/^\d\|/.test(a[11])?j.pfx[+a[11][0]]+a[11].slice(2):a[11],archiveName:j.src[a[12]]})):(j.campaigns||[]);
+    cats:[...a[9].split("?")[0]].map(i=>j.cat[+i]),maybe:[...(a[9].split("?")[1]||"")].map(i=>j.cat[+i]),level:a[10]?"student":"pro",link:/^\d\|/.test(a[11])?j.pfx[+a[11][0]]+a[11].slice(2):a[11],archiveName:j.src[a[12]]})):(j.campaigns||[]);
   BY=Object.fromEntries(ALL.map(r=>[r.id,r]));
   const ys=ALL.map(r=>r.year);YMIN=Math.min(...ys);YMAX=Math.max(...ys);
   SRCS=[...new Set(ALL.map(r=>r.archiveName))].sort();

@@ -424,10 +424,34 @@ fetch("campaigns.json").then(r=>r.json()).then(j=>{
 connect();
 }
 </script>
+<style>
+/* ---- phones held sideways (short, wide screens): two columns ----
+   left: icons, filters and the blob; right: the history, full height and scrollable on its own. */
+@media (orientation:landscape) and (max-height:540px){
+  html,body{overflow:hidden}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:28px;align-items:start;
+    height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  .wrap>.top{grid-column:1;grid-row:1;min-height:var(--need,0px)!important;height:auto;max-width:none;padding-top:10px;justify-content:flex-end}
+  .wrap>.lucky{grid-column:1;grid-row:2;justify-self:center;--s:120px;margin-bottom:14px}
+  .wrap>.scroller{grid-column:2;grid-row:1 / 4;position:sticky;top:0;align-self:stretch;height:100vh;height:100dvh;width:auto;margin:0;
+    padding:14px 4px max(40px,env(safe-area-inset-bottom))}
+  .hist{max-width:none}
+}
+</style>
 <script>
 /* Dot-matrix year slider and in-place filter choices (same as the RAAD extension). */
 (() => {
   const $ = id => document.getElementById(id);
+  {
+    const root = document.documentElement, under = document.querySelector(".top .under"), advIn = document.querySelector("#adv .adv-in");
+    const measure = () => {
+      const kids = [...advIn.children].filter(c => getComputedStyle(c).position !== "absolute");
+      const advH = kids.reduce((a, c) => a + c.offsetHeight, 0) + 16 * Math.max(0, kids.length - 1) + 20;
+      root.style.setProperty("--need", Math.ceil(under.getBoundingClientRect().height + advH + 16) + "px");
+    };
+    addEventListener("resize", measure); document.fonts.ready.then(measure); measure();
+    new ResizeObserver(measure).observe(advIn);
+  }
   /* The year slider's line: a row of the font's own dots (same size, same spacing, touching like
      in the letters), black for the chosen years and grey for the rest. */
   {

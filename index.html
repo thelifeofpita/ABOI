@@ -27,6 +27,9 @@ a{color:inherit;text-decoration:none}
 @media (max-width:420px){body{font-size:12px}}
 </style>
 <style>
+#ctyIn{display:block;width:100%;border:0;background:none;outline:0;padding:.35em 0;margin:0 0 .2em;font:inherit;color:inherit;text-align:center;text-transform:uppercase;letter-spacing:inherit;caret-color:currentColor}
+#ctyIn::placeholder{color:var(--mute);opacity:1}
+#ctyList{display:flex;flex-wrap:wrap;justify-content:center;gap:.2em 1.4em;width:100%}
 /* ---- filter choices take the filters' place: no boxes ----
    Clicking a filter fades the other filters out and shows its options right there; picking one
    (or clicking the filter's name again) brings the filters back. */
@@ -148,6 +151,7 @@ a{color:inherit;text-decoration:none}
       <div class="dd"><button class="trig" type="button" data-m="mLvl" aria-expanded="false" id="tLvl">Pro &amp; student</button><div class="menu radio" id="mLvl"></div></div>
       <div class="dd"><button class="trig" type="button" data-m="mTier" aria-expanded="false" id="tTier">Award</button><div class="menu" id="mTier"></div></div>
       <div class="dd"><button class="trig" type="button" data-m="mReg" aria-expanded="false" id="tReg">Region</button><div class="menu radio" id="mReg"></div></div>
+      <div class="dd"><button class="trig" type="button" data-m="mCty" aria-expanded="false" id="tCty">Country</button><div class="menu radio" id="mCty"><input id="ctyIn" type="text" autocomplete="off" spellcheck="false" placeholder="Type a country" aria-label="Type a country"><div id="ctyList"></div></div></div>
       <button class="trig plainbtn" type="button" id="clearHist" title="Clear the history list">Clear</button>
       <button class="trig plainbtn" type="button" id="resetAll" title="Reset all filters">Reset</button>
     </nav>
@@ -224,7 +228,7 @@ const safe=u=>/^https:\/\//.test(u||"")?u:"#";
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 let ALL=[],BY={},SRCS=[],YMIN=2003,YMAX=2026,next=null;
-const DEF={cats:[],level:"all",from:null,to:null,tiers:[],srcs:[],region:""};
+const DEF={cats:[],level:"all",from:null,to:null,tiers:[],srcs:[],region:"",country:""};
 let F=Object.assign(JSON.parse(JSON.stringify(DEF)),ls.get("rs.filters",{}));
 F.srcs=[];delete F.shows;delete F.skip;
 let HIST=ls.get("rs.hist",[]);
@@ -284,12 +288,14 @@ function renderMenus(){
   $("mTier").innerHTML=TIERS.map(([k,n])=>item(k,n,F.tiers.includes(k))).join("");
   $("mLvl").innerHTML=LVLS.map(([k,n])=>item(k,n,F.level===k)).join("");
   $("mReg").innerHTML=REG.map(([k,n])=>item(k,n,F.region===k)).join("");
+  drawCountries();
   const lbl=(a,map,none)=>!a.length?none:a.length===1?map[a[0]]:map[a[0]]+" +"+(a.length-1);
   const set=(id,txt,on)=>{$(id).classList.toggle("act",on);$(id).title=on?txt:""};
   set("tCat",lbl(F.cats,CAT,"Category"),F.cats.length>0);
   set("tTier",lbl(F.tiers,Object.fromEntries(TIERS),"Award"),F.tiers.length>0);
   set("tLvl",Object.fromEntries(LVLS)[F.level],F.level!=="all");
   set("tReg",F.region?REGN[F.region]:"Region",!!F.region);
+  set("tCty",F.country||"Country",!!F.country);
   drawYears();refresh();
 }
 function multi(menu,key){$(menu).addEventListener("click",e=>{
@@ -300,6 +306,20 @@ multi("mCat","cats");multi("mTier","tiers");
 
 $("mLvl").addEventListener("click",e=>{const b=e.target.closest(".mi");if(!b)return;F.level=b.dataset.k;renderMenus();closeMenu()});
 $("mReg").addEventListener("click",e=>{const b=e.target.closest(".mi");if(!b)return;F.region=b.dataset.k;renderMenus();closeMenu()});
+/* Country: type to find one (no long list); picking it returns to the filters */
+let CTRY=[];
+function drawCountries(){
+  const box=$("ctyList");if(!box)return;
+  const q=($("ctyIn").value||"").trim().toLowerCase();
+  let list=CTRY.filter(([c])=>!q||c.toLowerCase().includes(q));
+  list.sort((a,b)=>q?((b[0].toLowerCase().startsWith(q))-(a[0].toLowerCase().startsWith(q))||b[1]-a[1]):b[1]-a[1]);
+  list=list.slice(0,8);
+  box.innerHTML=(F.country?item("","Any country",false):"")+list.map(([c])=>item(c,c,F.country===c)).join("");
+}
+$("ctyIn").addEventListener("input",drawCountries);
+$("ctyIn").addEventListener("keydown",e=>{if(e.key==="Enter"){const b=$("ctyList").querySelector('.mi:not([data-k=""])');if(b)b.click()}});
+$("mCty").addEventListener("click",e=>{const b=e.target.closest(".mi");if(!b)return;F.country=b.dataset.k;$("ctyIn").value="";renderMenus();closeMenu()});
+$("tCty").addEventListener("click",()=>setTimeout(()=>{if($("mCty").classList.contains("on")){$("ctyIn").value="";drawCountries();$("ctyIn").focus()}},30));
 $("clearHist").addEventListener("click",()=>{HIST=[];ls.set("rs.hist",HIST);renderHist(false);closeMenu()});
 $("resetAll").addEventListener("click",()=>{F=JSON.parse(JSON.stringify(DEF));renderMenus();closeMenu()});
 
@@ -332,7 +352,7 @@ const FAM={print:"static",ooh:"static"},fam=c=>FAM[c]||c;
 function catOk(r){if(!F.cats.length)return true;if(!r.cats.length)return !r.maybe?.length||r.maybe.some(c=>F.cats.includes(c));
   const fs=new Set(F.cats.map(fam));return r.cats.some(c=>F.cats.includes(c))&&r.cats.every(c=>fs.has(fam(c)))}
 function matches(r){const lo=F.from??-1,hi=F.to??9999;
-  return r.year>=lo&&r.year<=hi&&(F.level==="all"||r.level===F.level)&&catOk(r)&&(!F.tiers.length||F.tiers.includes(r.tier))&&!F.srcs.includes(r.archiveName)&&(!F.region||r.region===F.region)}
+  return r.year>=lo&&r.year<=hi&&(F.level==="all"||r.level===F.level)&&catOk(r)&&(!F.tiers.length||F.tiers.includes(r.tier))&&!F.srcs.includes(r.archiveName)&&(!F.region||r.region===F.region)&&(!F.country||r.country===F.country)}
 function pool(){return ALL.filter(matches)}
 function pick(){let p=pool();
   if(F.cats.length){const sure=p.filter(r=>r.cats.length),maybe=p.filter(r=>!r.cats.length);if(sure.length&&maybe.length)p=Math.random()<.2?maybe:sure}
@@ -414,7 +434,8 @@ function renderSaved(){$("savedN").textContent=S.favs.size;if(SAVING&&!$("hist")
 /* ---------- boot ---------- */
 fetch("campaigns.json").then(r=>r.json()).then(j=>{
   ALL=j.v===2?j.rows.map(a=>({id:a[0],year:a[1],title:a[2],brand:a[3],agency:a[4],region:a[5],show:j.show[a[6]],award:a[7],tier:j.tier[a[8]],
-    cats:[...a[9].split("?")[0]].map(i=>j.cat[+i]),maybe:[...(a[9].split("?")[1]||"")].map(i=>j.cat[+i]),level:a[10]?"student":"pro",link:/^\d\|/.test(a[11])?j.pfx[+a[11][0]]+a[11].slice(2):a[11],archiveName:j.src[a[12]]})):(j.campaigns||[]);
+    cats:[...a[9].split("?")[0]].map(i=>j.cat[+i]),maybe:[...(a[9].split("?")[1]||"")].map(i=>j.cat[+i]),level:a[10]?"student":"pro",link:/^\d\|/.test(a[11])?j.pfx[+a[11][0]]+a[11].slice(2):a[11],archiveName:j.src[a[12]],country:a[13]>=0&&j.ctry?j.ctry[a[13]]:""})):(j.campaigns||[]);
+  {const n={};for(const r of ALL)if(r.country)n[r.country]=(n[r.country]||0)+1;CTRY=Object.entries(n);}
   BY=Object.fromEntries(ALL.map(r=>[r.id,r]));
   const ys=ALL.map(r=>r.year);YMIN=Math.min(...ys);YMAX=Math.max(...ys);
   SRCS=[...new Set(ALL.map(r=>r.archiveName))].sort();

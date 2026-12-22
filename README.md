@@ -22,6 +22,8 @@ It stays installed when you restart the browser. It doesn't update by itself: to
 
 [ABOI on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/aboi/)
 
+Waiting for Mozilla's review. The link will work once it's approved.
+
 ## Privacy
 
 ABOI collects and sends no data. Your history, saved campaigns and filters stay in your browser. To keep its text readable, the extension briefly reads the colours of the page behind it. That happens on your device and is never stored or sent.
